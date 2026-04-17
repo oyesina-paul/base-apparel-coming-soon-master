@@ -1,0 +1,220 @@
+:root {
+    --clr-primary-200: hsl(0, 36%, 70%);
+    --clr-primary-400: hsl(0, 93%, 68%);
+
+    --clr-neutral-500: hsl(0, 6%, 24%);
+
+    --clr-gradient-200: Linear, 135deg, from hsl(0, 0%, 100%), to hsl(0, 100%, 98%);
+    --clr-gradient-400: Linear, 135deg, from hsl(0, 80%, 86%), to hsl(0, 74%, 74%);
+
+    --fs-primary: 1rem;
+
+    --ff-primary: "Josefin Sans", sans-serif;
+
+    --fw-regular: 300;
+    --fw-bold: 400;
+    --fw-black: 600;
+}
+
+/* Reset */
+
+*,
+*::before,
+*::after {
+    box-sizing:border-box;
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4 {
+  line-height: 1;
+  text-wrap: balance;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+    font-family: var(--ff-primary);
+    font-weight: var(--fw-regular);
+    color: var(--clr-primary-200);
+}
+
+@media(min-width:40rem) {
+    body {
+        background: url(../images/bg-pattern-desktop.svg) no-repeat center/cover;
+    }
+}
+
+/*Utility classes */
+.flow-content > * + * {
+  margin-top:  var(--flow-spacer, 1rem);
+}  /* Selects every direct child of my flow except the first one */
+
+.errorMessage {
+    color: var(--clr-primary-400);
+    display: none;
+}
+
+.container {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+@media(min-width:40rem) {
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9rem;
+    }
+}
+
+
+.base-logo {
+    margin: 1.5rem 0;
+    margin-left: 1.5rem;
+    max-width: 30%;
+}
+
+.hero-content {
+    padding: 1rem;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-weight: var(--fw-bold);
+    margin-top: 3rem;
+    font-size: 2.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+}
+
+.hero-content span {
+    color: var(--clr-neutral-500);
+}
+
+.hero-content p {
+    font-weight: var(--fw-bold);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.hero-content form {
+    margin-top: 2rem;
+}
+
+@media(min-width:40rem) {
+    .hero-content {
+        text-align: left;
+        margin-top: 5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        font-weight: var(--fw-regular);
+        letter-spacing: 1rem;
+    }
+
+    .hero-content span {
+        font-weight: var(--fw-bold);
+    }
+
+    .hero-content p {
+        max-width: 95%;
+        font-size: 0.9rem;
+    }
+}
+
+input::placeholder {
+    font-size: 0.8rem;
+    color: var(--clr-primary-200);
+}
+
+.wrapper {
+    width: 20rem;
+    max-width: 100%;
+    position: relative;
+}
+
+.wrapper input {
+    border: 1.5px solid var(--clr-primary-200);
+    border-radius: 2rem;
+    padding: 0.8rem 1rem;
+    width: 100%;
+}
+
+.wrapper label img {
+    position: absolute;
+    right: 3rem;
+    top: 0.8rem;
+    width: 7%;
+    display: none;
+}
+
+.wrapper button {
+    border-radius: 1rem;
+    border: none;
+    padding: 0.8rem 1rem;
+    aspect-ratio: 1;
+    background-image: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 74%, 74%));
+    position: absolute;
+    right: 0;
+    top: 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.wrapper button:hover {
+    background-image: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 80%, 86%));
+}
+
+.article .hero-header {
+    display: none;
+}
+
+@media(min-width:40rem) {
+    .hero-header {
+        display: none;
+    }
+
+    .article .hero-header {
+        display: block;
+    }
+
+    .article {
+        padding: 2rem 0 3rem 10rem;
+    }
+}
+
